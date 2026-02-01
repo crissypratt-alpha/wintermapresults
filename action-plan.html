@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Plan - Winter 2026 Science MAP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f1f2f6; color: #000; line-height: 1.7; min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .nav {
+            background: #fff; padding: 16px 24px; border-radius: 16px; margin-bottom: 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 12px;
+        }
+        .nav-brand { font-weight: 600; color: #000; text-decoration: none; font-size: 1.1rem; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a {
+            padding: 8px 20px; border-radius: 50px; text-decoration: none;
+            font-size: 0.85rem; font-weight: 500; transition: all 0.3s ease;
+        }
+        .nav-links a.active { background: #0072e5; color: #fff; }
+        .nav-links a:not(.active) { color: #666; }
+        .nav-links a:not(.active):hover { background: #f1f2f6; }
+
+        header {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border-radius: 24px; margin-bottom: 40px; border: 1px solid #bbf7d0;
+        }
+        h1 { font-size: 2.8rem; margin-bottom: 12px; color: #166534; font-weight: 700; letter-spacing: -0.5px; }
+        .subtitle { font-size: 1.1rem; color: #15803d; font-weight: 400; }
+        .accent-line { width: 60px; height: 4px; background: #22c55e; border-radius: 2px; margin: 16px auto 0; }
+
+        .section {
+            background: #fff; border-radius: 24px; padding: 40px; margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .section h2 {
+            font-size: 1.6rem; margin-bottom: 24px; color: #000; font-weight: 700;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section h2::before {
+            content: ''; display: inline-block; width: 4px; height: 28px;
+            background: #22c55e; border-radius: 2px; flex-shrink: 0;
+        }
+        .section h3 { font-size: 1.1rem; margin: 28px 0 16px; color: #000; font-weight: 600; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            border: 1px solid #bae6fd; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .highlight-box p { color: #0c4a6e; font-size: 0.95rem; }
+        .success-box {
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border: 1px solid #bbf7d0; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .success-box h4 { color: #166534; margin-bottom: 12px; font-size: 1.05rem; }
+        .success-box p { color: #15803d; font-size: 0.95rem; }
+        .alert-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+            border: 1px solid #fecaca; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .alert-box h4 { color: #991b1b; margin-bottom: 12px; font-size: 1.05rem; }
+        .alert-box p { color: #b91c1c; font-size: 0.95rem; }
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border: 1px solid #fde047; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .warning-box h4 { color: #92400e; margin-bottom: 12px; font-size: 1.05rem; }
+        .warning-box p { color: #b45309; font-size: 0.95rem; }
+
+        /* Tier Cards */
+        .tier-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px; margin: 24px 0;
+        }
+        .tier-card {
+            border-radius: 20px; padding: 28px; text-align: center;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .tier-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+        .tier-card .tier-emoji { font-size: 2.5rem; margin-bottom: 12px; }
+        .tier-card h4 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
+        .tier-card .tier-pct { font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
+        .tier-card .tier-desc { font-size: 0.85rem; }
+        .tier-card .tier-criteria { font-size: 0.8rem; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.1); }
+
+        .tier-green {
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border: 2px solid #22c55e;
+        }
+        .tier-green h4, .tier-green .tier-pct { color: #166534; }
+        .tier-green .tier-desc, .tier-green .tier-criteria { color: #15803d; }
+
+        .tier-yellow {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border: 2px solid #f59e0b;
+        }
+        .tier-yellow h4, .tier-yellow .tier-pct { color: #92400e; }
+        .tier-yellow .tier-desc, .tier-yellow .tier-criteria { color: #b45309; }
+
+        .tier-orange {
+            background: linear-gradient(135deg, #fed7aa 0%, #fff7ed 100%);
+            border: 2px solid #f97316;
+        }
+        .tier-orange h4, .tier-orange .tier-pct { color: #9a3412; }
+        .tier-orange .tier-desc, .tier-orange .tier-criteria { color: #c2410c; }
+
+        .tier-red {
+            background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+            border: 2px solid #ef4444;
+        }
+        .tier-red h4, .tier-red .tier-pct { color: #991b1b; }
+        .tier-red .tier-desc, .tier-red .tier-criteria { color: #b91c1c; }
+
+        /* Action Items */
+        .action-list { list-style: none; }
+        .action-list li {
+            padding: 24px; background: #f8f9fa; border-radius: 16px;
+            margin: 16px 0; transition: all 0.3s ease;
+            border-left: 4px solid #e5e7eb;
+        }
+        .action-list li:hover { background: #f1f2f6; }
+        .action-list li.tier-1 { border-left-color: #22c55e; }
+        .action-list li.tier-2 { border-left-color: #f59e0b; }
+        .action-list li.tier-3 { border-left-color: #f97316; }
+        .action-list li.tier-4 { border-left-color: #ef4444; }
+        .action-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
+        }
+        .action-header h4 { font-size: 1rem; font-weight: 600; }
+        .action-tag {
+            padding: 4px 14px; border-radius: 50px; font-size: 0.7rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .tag-monitor { background: #dcfce7; color: #166534; }
+        .tag-accelerate { background: #fef3c7; color: #92400e; }
+        .tag-intervene { background: #fed7aa; color: #9a3412; }
+        .tag-stabilize { background: #fee2e2; color: #991b1b; }
+        .action-body { font-size: 0.9rem; color: #555; line-height: 1.7; }
+        .action-body ul { margin: 8px 0; padding-left: 20px; }
+        .action-body li { padding: 4px 0; margin: 0; background: none; border: none; border-radius: 0; }
+        .action-body li:hover { background: none; }
+
+        /* System Actions */
+        .system-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px; margin: 24px 0;
+        }
+        .system-card {
+            background: #f8f9fa; border-radius: 16px; padding: 28px;
+            border: 1px solid #e5e7eb; transition: all 0.3s ease;
+        }
+        .system-card:hover {
+            transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        .system-icon { font-size: 2rem; margin-bottom: 12px; }
+        .system-card h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+        .system-card p { font-size: 0.9rem; color: #555; line-height: 1.6; }
+        .system-card .system-impact {
+            margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+            font-size: 0.8rem; color: #888;
+        }
+        .system-card .system-impact strong { color: #000; }
+
+        /* Goal Setting Table */
+        .goal-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.85rem;
+        }
+        .goal-table th, .goal-table td {
+            padding: 14px 18px; text-align: left; border-bottom: 1px solid #e5e7eb;
+        }
+        .goal-table th {
+            background: #f8f9fa; font-weight: 600; text-transform: uppercase;
+            font-size: 0.7rem; letter-spacing: 0.5px;
+        }
+        .goal-table tr:hover { background: #f8f9fa; }
+        .goal-floor { color: #ef4444; font-weight: 600; }
+        .goal-target { color: #0072e5; font-weight: 600; }
+        .goal-stretch { color: #22c55e; font-weight: 600; }
+
+        /* Trigger Alerts */
+        .trigger-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px; margin: 20px 0;
+        }
+        .trigger-card {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px;
+            display: flex; gap: 16px; align-items: flex-start;
+        }
+        .trigger-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .trigger-card h5 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+        .trigger-card p { font-size: 0.8rem; color: #666; }
+
+        .insight-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin-top: 20px;
+        }
+        .insight-card {
+            background: #f8f9fa; border-radius: 16px; padding: 24px;
+            border-left: 4px solid #22c55e; transition: all 0.3s ease;
+        }
+        .insight-card:hover { background: #f1f2f6; }
+        .insight-card.warning { border-left-color: #f59e0b; }
+        .insight-card.negative { border-left-color: #ef4444; }
+        .insight-card h4 { margin-bottom: 12px; font-size: 1.05rem; font-weight: 600; }
+        .insight-card p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section { padding: 28px 20px; }
+            .tier-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 500px) {
+            .tier-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html" class="nav-brand">Science MAP Analysis</a>
+            <div class="nav-links">
+                <a href="executive-summary.html">Executive Summary</a>
+                <a href="struggling-students.html">Struggling Students</a>
+                <a href="prediction-model.html">Prediction Model</a>
+                <a href="action-plan.html" class="active">Action Plan</a>
+            </div>
+        </nav>
+
+        <header>
+            <h1>Action Plan</h1>
+            <p class="subtitle">Prediction-Driven Interventions to Increase Science MAP Scores</p>
+            <div class="accent-line"></div>
+        </header>
+
+        <!-- Tier System -->
+        <div class="section">
+            <h2>Tier 1: Student Triage System</h2>
+
+            <div class="highlight-box">
+                <p><strong>How it works:</strong> As soon as Fall MAP scores come in, run the blend model for every science student and sort them into four triage categories. Update monthly as coursework data changes.</p>
+            </div>
+
+            <div class="tier-grid">
+                <div class="tier-card tier-green">
+                    <div class="tier-emoji">&#x1F7E2;</div>
+                    <h4>On Track</h4>
+                    <div class="tier-pct">~25%</div>
+                    <div class="tier-desc">Predicted growth &ge; 2X NWEA with room to spare</div>
+                    <div class="tier-criteria">Action: Monitor monthly, standard pace</div>
+                </div>
+                <div class="tier-card tier-yellow">
+                    <div class="tier-emoji">&#x1F7E1;</div>
+                    <h4>Marginal</h4>
+                    <div class="tier-pct">~30%</div>
+                    <div class="tier-desc">Predicted growth = 1.5&ndash;2X NWEA</div>
+                    <div class="tier-criteria">Action: Targeted acceleration, biweekly check-ins</div>
+                </div>
+                <div class="tier-card tier-orange">
+                    <div class="tier-emoji">&#x1F7E0;</div>
+                    <h4>Below 2X</h4>
+                    <div class="tier-pct">~25%</div>
+                    <div class="tier-desc">Predicted growth = 1&ndash;1.5X NWEA</div>
+                    <div class="tier-criteria">Action: Intensive intervention, weekly tracking</div>
+                </div>
+                <div class="tier-card tier-red">
+                    <div class="tier-emoji">&#x1F534;</div>
+                    <h4>At Risk</h4>
+                    <div class="tier-pct">~20%</div>
+                    <div class="tier-desc">Predicted growth &lt; 1X NWEA or prior regression</div>
+                    <div class="tier-criteria">Action: Immediate action, daily monitoring</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier-Specific Actions -->
+        <div class="section">
+            <h2>Tier 2: Specific Interventions by Category</h2>
+
+            <h3 style="color: #166534;">&#x1F7E2; On-Track Students</h3>
+            <ul class="action-list">
+                <li class="tier-1">
+                    <div class="action-header">
+                        <h4>Maintain Standard Pacing</h4>
+                        <span class="action-tag tag-monitor">Monitor</span>
+                    </div>
+                    <div class="action-body">
+                        <p>Don't disrupt what's working. Keep standard coursework pace through Science Flow assignments.</p>
+                        <ul>
+                            <li>Schedule standardized test mastery attempts every 4&ndash;6 weeks</li>
+                            <li>Flag if accuracy drops below 75% or hours/XP ratio exceeds 1.5 &mdash; early disengagement signs</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 style="color: #92400e;">&#x1F7E1; Marginal Students (Biggest Opportunity Pool)</h3>
+            <ul class="action-list">
+                <li class="tier-2">
+                    <div class="action-header">
+                        <h4>Increase Test Mastery Frequency</h4>
+                        <span class="action-tag tag-accelerate">Accelerate</span>
+                    </div>
+                    <div class="action-body">
+                        <p>HGM is the #1 predictor. Every grade level mastered on a standardized test adds <strong>7&ndash;11 RIT points</strong> to the prediction. Coursework alone adds only 2&ndash;3 points per effective grade.</p>
+                        <ul>
+                            <li><strong>StudyReel videos BEFORE test attempts</strong> &mdash; review videos for next grade level's science topics</li>
+                            <li><strong>End-of-course tests as checkpoints</strong> &mdash; verify understanding before advancing</li>
+                            <li><strong>Targeted hole-filling</strong> &mdash; if accuracy &lt;80% on current grade, fix gaps first</li>
+                            <li><strong>Increase daily XP targets by 20%</strong> &mdash; 2X+ students average 15&ndash;20% more daily XP</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 style="color: #9a3412;">&#x1F7E0; Below-2X Students (Need Structural Changes)</h3>
+            <ul class="action-list">
+                <li class="tier-3">
+                    <div class="action-header">
+                        <h4>Audit Entire Science Pipeline</h4>
+                        <span class="action-tag tag-intervene">Intervene</span>
+                    </div>
+                    <div class="action-body">
+                        <ul>
+                            <li><strong>Verify enrollment</strong> &mdash; 8 of 20 focus students had no science enrollment</li>
+                            <li><strong>Check accuracy</strong> &mdash; if below 70%, student is guessing. Drop back one grade level until accuracy exceeds 80%</li>
+                            <li><strong>Hours/XP ratio</strong> &mdash; if ratio &gt;1.5, student is idle/off-task. Behavioral intervention needed, not academic</li>
+                            <li><strong>Cross-subject triage</strong> &mdash; if Reading Knowledge Grade is 2+ years below age, prioritize literacy</li>
+                            <li><strong>Biweekly micro-assessments</strong> &mdash; 10-question quizzes targeting next grade's MAP topics</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 style="color: #991b1b;">&#x1F534; At-Risk Students (Prevent Regression)</h3>
+            <ul class="action-list">
+                <li class="tier-4">
+                    <div class="action-header">
+                        <h4>Stabilize Before Accelerating</h4>
+                        <span class="action-tag tag-stabilize">Stabilize</span>
+                    </div>
+                    <div class="action-body">
+                        <ul>
+                            <li><strong>Diagnostic session</strong> &mdash; sit with student, work through 5 problems aloud. Identify if issue is content gaps, reading comprehension, test-taking skills, or motivation</li>
+                            <li><strong>Set 1X growth target, not 2X</strong> &mdash; preventing regression is the first goal. Celebrate 1X growth</li>
+                            <li><strong>Daily 15-min science warm-up</strong> &mdash; before regular coursework, 15 min at comfort level to build confidence</li>
+                            <li><strong>Weekly teacher check-in</strong> &mdash; these students need human attention, not just algorithm optimization</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Prediction-Driven Goal Setting -->
+        <div class="section">
+            <h2>Tier 3: Prediction-Driven Goal Setting</h2>
+
+            <div class="success-box">
+                <h4>Three Benchmarks Per Student</h4>
+                <p>Share Floor, Target, and Stretch scores with teachers and students. Track progress toward Target monthly using coursework completion rate, accuracy, and test mastery milestones.</p>
+            </div>
+
+            <table class="goal-table">
+                <thead>
+                    <tr>
+                        <th>Benchmark</th>
+                        <th>Formula</th>
+                        <th>Purpose</th>
+                        <th>Example (Fall: 215, NWEA Proj: 3)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="goal-floor">Floor (1X)</span></td>
+                        <td>Fall RIT + NWEA Projected Growth</td>
+                        <td>Minimum acceptable &mdash; national average growth</td>
+                        <td class="goal-floor">218</td>
+                    </tr>
+                    <tr>
+                        <td><span class="goal-target">Target (Blend)</span></td>
+                        <td>0.7&times;Fall + 0.3&times;CGP_RIT + 1&times;NWEA</td>
+                        <td>Realistic expectation given coursework</td>
+                        <td class="goal-target">221</td>
+                    </tr>
+                    <tr>
+                        <td><span class="goal-stretch">Stretch (2X)</span></td>
+                        <td>Fall RIT + 2 &times; NWEA Projected Growth</td>
+                        <td>Aspirational &mdash; accelerated learning</td>
+                        <td class="goal-stretch">221</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Alert Triggers -->
+        <div class="section">
+            <h2>Tier 4: Automated Alert Triggers</h2>
+            <p style="color:#666; margin-bottom:20px; font-size:0.9rem;">Implement these automated alerts to catch problems before the next MAP test. Update predictions monthly as coursework data changes.</p>
+
+            <div class="trigger-grid">
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x26A0;&#xFE0F;</div>
+                    <div>
+                        <h5>Accuracy Drop</h5>
+                        <p>Accuracy below 70% for 2+ consecutive weeks. Student is guessing through material.</p>
+                    </div>
+                </div>
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x23F0;</div>
+                    <div>
+                        <h5>Low Efficiency</h5>
+                        <p>Hours/XP ratio exceeds 1.5 for 2+ consecutive weeks. Time spent but not productive.</p>
+                    </div>
+                </div>
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x1F6D1;</div>
+                    <div>
+                        <h5>Science Absence</h5>
+                        <p>No science XP earned in 5+ school days. Student may have dropped science coursework.</p>
+                    </div>
+                </div>
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x274C;</div>
+                    <div>
+                        <h5>Failed Test Mastery</h5>
+                        <p>Standardized test attempt results in &lt;60%. Need review before reattempt.</p>
+                    </div>
+                </div>
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x1F4C9;</div>
+                    <div>
+                        <h5>Tier Demotion</h5>
+                        <p>Monthly prediction update moves student to a lower tier. Trigger review of intervention plan.</p>
+                    </div>
+                </div>
+                <div class="trigger-card">
+                    <div class="trigger-icon">&#x1F504;</div>
+                    <div>
+                        <h5>Stalled Coursework</h5>
+                        <p>No new effective grade mastered in 6+ weeks while enrolled. Coursework is not advancing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System-Level Fixes -->
+        <div class="section">
+            <h2>System-Level Program Improvements</h2>
+            <p style="color:#666; margin-bottom:20px; font-size:0.9rem;">Structural changes to increase science scores across the entire program.</p>
+
+            <div class="system-grid">
+                <div class="system-card">
+                    <div class="system-icon">&#x1F3AF;</div>
+                    <h4>1. Fix MAP-Curriculum Alignment</h4>
+                    <p>Map Alpha's science curriculum to NWEA's Learning Continuum for each grade band. Add MAP-aligned practice items (5 questions per unit) that mirror MAP item format.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Directly addresses why coursework doesn't translate to MAP growth</div>
+                </div>
+                <div class="system-card">
+                    <div class="system-icon">&#x1F4F9;</div>
+                    <h4>2. StudyReel Integration</h4>
+                    <p>Create or curate short videos for the top 10 science skills tested by MAP at each grade level. Make mandatory viewing before standardized test attempts.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Bridges gap between coursework and MAP content</div>
+                </div>
+                <div class="system-card">
+                    <div class="system-icon">&#x1F52C;</div>
+                    <h4>3. Revise Science Flow Placement</h4>
+                    <p>Add a MAP-specific diagnostic to placement. If Fall MAP suggests Grade 5 but placement test says Grade 6, trust the MAP score. Create "MAP bridge" modules between courses.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Prevents misplacement that wastes student time on non-relevant content</div>
+                </div>
+                <div class="system-card">
+                    <div class="system-icon">&#x1F4CA;</div>
+                    <h4>4. Recalibrate Prediction Model</h4>
+                    <p>Adopt the blend model (0.7&times;Fall + 0.3&times;CGP + 1&times;NWEA) for internal predictions. Keep BrainLift as the "stretch target" but set blend as the realistic baseline.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Reduces overprediction by 38%, enables realistic goal-setting</div>
+                </div>
+                <div class="system-card">
+                    <div class="system-icon">&#x1F504;</div>
+                    <h4>5. Monthly Prediction Updates</h4>
+                    <p>Recalculate predictions monthly using updated HGM, effective grades, and accuracy. Generate automated triage reports with student color-coding.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Catches problems 3 months earlier than waiting for next MAP</div>
+                </div>
+                <div class="system-card">
+                    <div class="system-icon">&#x1F5C3;&#xFE0F;</div>
+                    <h4>6. Fix Strata Campus Data Gap</h4>
+                    <p>Ensure Strata campus feeds into the same reporting pipeline as Miami for accuracy, hours, and XP tracking. Currently, Strata students are invisible in engagement reports.</p>
+                    <div class="system-impact"><strong>Impact:</strong> Enables intervention for previously untrackable students</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Wins -->
+        <div class="section">
+            <h2>Implementation Priority</h2>
+
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <h4>Week 1-2: Quick Wins</h4>
+                    <p>Enroll all "ghost students" in science courses. Run the blend model to generate updated triage categories. Set up the 4-tier dashboard. Assign StudyReel videos to upcoming test-takers.</p>
+                </div>
+                <div class="insight-card warning">
+                    <h4>Month 1: Foundation</h4>
+                    <p>Implement automated alert triggers. Begin MAP-curriculum alignment audit. Fix Strata data pipeline. Share Floor/Target/Stretch scores with all teachers.</p>
+                </div>
+                <div class="insight-card negative">
+                    <h4>Month 2-3: Structural</h4>
+                    <p>Deploy "MAP bridge" modules. Recalibrate prediction model officially. Create biweekly micro-assessments. Train teachers on tier-based intervention protocols.</p>
+                </div>
+            </div>
+
+            <div class="success-box" style="margin-top: 24px;">
+                <h4>Expected Outcome</h4>
+                <p>If these interventions are fully implemented, the realistic target is to move the 2X achievement rate from <strong>62.5% to 70-75%</strong> by Spring 2026 MAP. The biggest gains will come from enrolling ghost students, aligning coursework to MAP, and setting realistic (not inflated) predictions that enable targeted interventions.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Winter 2026 Science MAP &mdash; Action Plan</p>
+            <p>Data as of January 30, 2026 | Alpha School Science Program</p>
+        </footer>
+    </div>
+</body>
+</html>

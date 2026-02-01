@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Model Analysis - Winter 2026 Science MAP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f1f2f6; color: #000; line-height: 1.7; min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .nav {
+            background: #fff; padding: 16px 24px; border-radius: 16px; margin-bottom: 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 12px;
+        }
+        .nav-brand { font-weight: 600; color: #000; text-decoration: none; font-size: 1.1rem; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a {
+            padding: 8px 20px; border-radius: 50px; text-decoration: none;
+            font-size: 0.85rem; font-weight: 500; transition: all 0.3s ease;
+        }
+        .nav-links a.active { background: #0072e5; color: #fff; }
+        .nav-links a:not(.active) { color: #666; }
+        .nav-links a:not(.active):hover { background: #f1f2f6; }
+
+        header {
+            text-align: center; padding: 60px 20px; background: #fff;
+            border-radius: 24px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 { font-size: 2.8rem; margin-bottom: 12px; color: #000; font-weight: 700; letter-spacing: -0.5px; }
+        .subtitle { font-size: 1.1rem; color: #666; font-weight: 400; }
+        .accent-line { width: 60px; height: 4px; background: #0072e5; border-radius: 2px; margin: 16px auto 0; }
+        .pill-tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .kpi-card {
+            background: #fff; border-radius: 16px; padding: 32px; text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s ease;
+        }
+        .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .kpi-value { font-size: 3rem; font-weight: 700; color: #0072e5; line-height: 1.2; }
+        .kpi-label { font-size: 0.95rem; color: #666; margin-top: 8px; font-weight: 500; }
+        .kpi-trend { font-size: 0.85rem; margin-top: 12px; font-weight: 500; }
+        .trend-up { color: #22c55e; }
+        .trend-down { color: #ef4444; }
+
+        .section {
+            background: #fff; border-radius: 24px; padding: 40px; margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .section h2 {
+            font-size: 1.6rem; margin-bottom: 24px; color: #000; font-weight: 700;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section h2::before {
+            content: ''; display: inline-block; width: 4px; height: 28px;
+            background: #0072e5; border-radius: 2px; flex-shrink: 0;
+        }
+        .section h3 { font-size: 1.1rem; margin: 28px 0 16px; color: #000; font-weight: 600; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            border: 1px solid #bae6fd; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .highlight-box p { color: #0c4a6e; font-size: 0.95rem; }
+        .alert-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+            border: 1px solid #fecaca; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .alert-box h4 { color: #991b1b; margin-bottom: 12px; font-size: 1.05rem; }
+        .alert-box p { color: #b91c1c; font-size: 0.95rem; }
+        .success-box {
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border: 1px solid #bbf7d0; border-radius: 16px; padding: 24px; margin: 20px 0;
+        }
+        .success-box h4 { color: #166534; margin-bottom: 12px; font-size: 1.05rem; }
+        .success-box p { color: #15803d; font-size: 0.95rem; }
+
+        .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .insight-card {
+            background: #f8f9fa; border-radius: 16px; padding: 24px;
+            border-left: 4px solid #0072e5; transition: all 0.3s ease;
+        }
+        .insight-card:hover { background: #f1f2f6; }
+        .insight-card.positive { border-left-color: #22c55e; }
+        .insight-card.negative { border-left-color: #ef4444; }
+        .insight-card.warning { border-left-color: #f59e0b; }
+        .insight-card h4 { margin-bottom: 12px; font-size: 1.05rem; font-weight: 600; }
+        .insight-card p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.85rem;
+        }
+        .data-table th, .data-table td {
+            padding: 14px 18px; text-align: left; border-bottom: 1px solid #e5e7eb;
+        }
+        .data-table th {
+            background: #f8f9fa; font-weight: 600; color: #000;
+            text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.5px;
+        }
+        .data-table tr:hover { background: #f8f9fa; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr.highlight-good { background: #f0fdf4; }
+        .data-table tr.highlight-bad { background: #fef2f2; }
+        .data-table tr.highlight-best { background: #dcfce7; }
+
+        .verdict { display: inline-block; padding: 4px 14px; border-radius: 50px; font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .verdict.best { background: #dcfce7; color: #166534; }
+        .verdict.good { background: #d1fae5; color: #065f46; }
+        .verdict.ok { background: #fef3c7; color: #92400e; }
+        .verdict.bad { background: #fee2e2; color: #991b1b; }
+
+        .formula-box {
+            background: #1e293b; color: #e2e8f0; border-radius: 16px; padding: 28px;
+            margin: 20px 0; font-family: 'Courier New', monospace; font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .formula-box .formula-title {
+            color: #94a3b8; font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+        }
+        .formula-box .formula-main {
+            color: #38bdf8; font-size: 1.1rem; font-weight: 600;
+        }
+        .formula-box .formula-note {
+            color: #94a3b8; font-size: 0.85rem; margin-top: 12px; font-family: 'Montserrat', sans-serif;
+        }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .comparison-card { background: #f8f9fa; border-radius: 16px; padding: 24px; text-align: center; }
+        .comparison-card.old { background: #fef2f2; border: 1px solid #fecaca; }
+        .comparison-card.new { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .comparison-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+        .comparison-card.old h4 { color: #991b1b; }
+        .comparison-card.new h4 { color: #166534; }
+        .comparison-value { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+        .comparison-card.old .comparison-value { color: #ef4444; }
+        .comparison-card.new .comparison-value { color: #22c55e; }
+        .comparison-label { font-size: 0.85rem; color: #666; margin-top: 4px; }
+
+        .bar-chart { margin: 20px 0; }
+        .bar-row { display: flex; align-items: center; margin: 10px 0; gap: 12px; }
+        .bar-label { width: 220px; font-size: 0.8rem; font-weight: 500; text-align: right; flex-shrink: 0; }
+        .bar-track { flex: 1; height: 32px; background: #f1f2f6; border-radius: 8px; overflow: hidden; position: relative; }
+        .bar-fill {
+            height: 100%; border-radius: 8px; display: flex; align-items: center;
+            padding-left: 12px; font-size: 0.75rem; font-weight: 600; color: #fff;
+            transition: width 0.8s ease;
+        }
+        .bar-fill.green { background: linear-gradient(90deg, #22c55e, #4ade80); }
+        .bar-fill.red { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .bar-fill.blue { background: linear-gradient(90deg, #0072e5, #38bdf8); }
+        .bar-fill.orange { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .bar-fill.purple { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .bar-value { font-size: 0.85rem; font-weight: 600; width: 50px; flex-shrink: 0; }
+
+        .stat-positive { color: #22c55e; }
+        .stat-negative { color: #ef4444; }
+        .stat-warning { color: #f59e0b; }
+        .stat-highlight { color: #0072e5; font-weight: 600; }
+
+        .anchor-table {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px; margin: 20px 0;
+        }
+        .anchor-item {
+            background: #f8f9fa; border-radius: 12px; padding: 16px; text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        .anchor-grade { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+        .anchor-rit { font-size: 1.5rem; font-weight: 700; color: #0072e5; margin-top: 4px; }
+
+        @media (max-width: 900px) {
+            .two-col, .comparison-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section { padding: 28px 20px; }
+            .kpi-value { font-size: 2.2rem; }
+            .bar-label { width: 140px; font-size: 0.7rem; }
+        }
+
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html" class="nav-brand">Science MAP Analysis</a>
+            <div class="nav-links">
+                <a href="executive-summary.html">Executive Summary</a>
+                <a href="struggling-students.html">Struggling Students</a>
+                <a href="prediction-model.html" class="active">Prediction Model</a>
+                <a href="action-plan.html">Action Plan</a>
+            </div>
+        </nav>
+
+        <header>
+            <h1>Prediction Model Analysis</h1>
+            <p class="subtitle">BrainLift Model Validation & Recommended Improvements</p>
+            <p class="subtitle" style="margin-top: 8px;"><span class="pill-tag">241 Students</span> with actual Winter scores for validation</p>
+            <div class="accent-line"></div>
+        </header>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #ef4444;">8.26</div>
+                <div class="kpi-label">Current Model MAE</div>
+                <div class="kpi-trend trend-down">Avg error in RIT points</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #22c55e;">5.12</div>
+                <div class="kpi-label">Recommended Model MAE</div>
+                <div class="kpi-trend trend-up">38% improvement</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #ef4444;">+4.36</div>
+                <div class="kpi-label">Current Bias</div>
+                <div class="kpi-trend trend-down">Systematic overprediction</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #22c55e;">-0.51</div>
+                <div class="kpi-label">New Model Bias</div>
+                <div class="kpi-trend trend-up">Nearly unbiased</div>
+            </div>
+        </div>
+
+        <!-- How Current Model Works -->
+        <div class="section">
+            <h2>How the Current Model Works (Reverse-Engineered)</h2>
+
+            <div class="highlight-box">
+                <p><strong>The BrainLift Model</strong> uses a two-step process: (1) Calculate a <strong>Current Grade Prediction (CGP)</strong> from Highest Mastered Grade + discounted coursework credit, then (2) convert CGP to a Predicted RIT Score using a grade-to-RIT anchor table with linear interpolation.</p>
+            </div>
+
+            <h3>Step 1: CGP = HGM + Coursework Credit</h3>
+            <p style="color:#666; margin-bottom:16px; font-size:0.9rem;">The BrainLift document describes using HGM (highest grade mastered at 90%+ on standardized tests) as the baseline, then adding a fraction of the next grade's value based on coursework completion, discounted by an "effectiveness factor" (50-80%).</p>
+
+            <h3>Step 2: CGP &rarr; Predicted RIT (Anchor Table)</h3>
+            <p style="color:#666; margin-bottom:16px; font-size:0.9rem;">The document describes a 3rd-degree polynomial (R&sup2; = 0.89, ~1,500 data points). In practice, this operates as piecewise-linear interpolation between these anchors:</p>
+
+            <div class="anchor-table">
+                <div class="anchor-item"><div class="anchor-grade">Grade 2</div><div class="anchor-rit">207</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 3</div><div class="anchor-rit">214</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 4</div><div class="anchor-rit">224</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 5</div><div class="anchor-rit">235</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 6</div><div class="anchor-rit">236</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 7</div><div class="anchor-rit">241</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 8</div><div class="anchor-rit">245</div></div>
+                <div class="anchor-item"><div class="anchor-grade">Grade 9</div><div class="anchor-rit">249</div></div>
+            </div>
+
+            <p style="color:#666; font-size:0.85rem; margin-top:12px;">Fractional CGP values interpolate linearly (e.g., CGP 5.5 &rarr; ~236 RIT). This anchor table reproduces 82.4% of actual predictions within 0.5 RIT points.</p>
+        </div>
+
+        <!-- BrainLift Claimed vs Actual -->
+        <div class="section">
+            <h2>BrainLift Claims vs Reality</h2>
+
+            <div class="alert-box">
+                <h4>The BrainLift document claims MAE of 1-2 RIT points and RMSE of 7.5. Against 241 actual science scores, the model performs 5.5x worse than claimed.</h4>
+                <p>The claimed accuracy likely came from fitting to historical data (possibly cross-subject), not from out-of-sample validation in science. The document itself notes that science has "very low expectations of growth."</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card old">
+                    <h4>BrainLift Claims</h4>
+                    <div class="comparison-value">1-2</div>
+                    <div class="comparison-label">MAE (RIT points)</div>
+                    <div style="margin-top:12px; font-size:0.85rem; color:#991b1b;">RMSE: 7.5</div>
+                </div>
+                <div class="comparison-card old">
+                    <h4>Actual Performance</h4>
+                    <div class="comparison-value">8.26</div>
+                    <div class="comparison-label">MAE (RIT points)</div>
+                    <div style="margin-top:12px; font-size:0.85rem; color:#991b1b;">RMSE: 10.84</div>
+                </div>
+            </div>
+
+            <h3>Why the Current Model Fails in Science</h3>
+            <div class="insight-grid">
+                <div class="insight-card negative">
+                    <h4>Ignores Fall RIT Score</h4>
+                    <p>Two students with the same HGM but very different Fall RIT scores get the same prediction. The student's actual starting point is ignored.</p>
+                </div>
+                <div class="insight-card negative">
+                    <h4>Ignores NWEA Projections</h4>
+                    <p>NWEA growth projections are derived from millions of students and capture individual growth expectations. The current model throws this away.</p>
+                </div>
+                <div class="insight-card warning">
+                    <h4>Effectiveness Factor Too High</h4>
+                    <p>The model gives too much credit for science coursework completion. Platform coursework doesn't translate to MAP growth at the rate assumed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison -->
+        <div class="section">
+            <h2>Comprehensive Model Comparison</h2>
+            <p style="color:#666; margin-bottom:20px; font-size:0.9rem;">All models tested against 241 students with actual Winter 2025-26 science scores. Lower MAE/RMSE is better. Bias closer to 0 is better.</p>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>MAE</th>
+                            <th>RMSE</th>
+                            <th>Bias</th>
+                            <th>&plusmn;3 RIT</th>
+                            <th>&plusmn;5 RIT</th>
+                            <th>Over %</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-bad">
+                            <td><strong>Current (BrainLift HGM+CW)</strong></td>
+                            <td>8.26</td>
+                            <td>10.84</td>
+                            <td>+4.36</td>
+                            <td>25.6%</td>
+                            <td>41.2%</td>
+                            <td>64.3%</td>
+                            <td><span class="verdict bad">Worst</span></td>
+                        </tr>
+                        <tr>
+                            <td>NWEA 1X (national avg)</td>
+                            <td>6.03</td>
+                            <td>7.81</td>
+                            <td>-3.38</td>
+                            <td>34.7%</td>
+                            <td>56.1%</td>
+                            <td>28.5%</td>
+                            <td><span class="verdict ok">Better</span></td>
+                        </tr>
+                        <tr>
+                            <td>NWEA 1.5X</td>
+                            <td>5.70</td>
+                            <td>7.43</td>
+                            <td>-2.55</td>
+                            <td>34.7%</td>
+                            <td>55.6%</td>
+                            <td>34.7%</td>
+                            <td><span class="verdict ok">Better</span></td>
+                        </tr>
+                        <tr class="highlight-good">
+                            <td>NWEA 2X</td>
+                            <td>5.46</td>
+                            <td>7.17</td>
+                            <td>-1.72</td>
+                            <td>42.7%</td>
+                            <td>61.1%</td>
+                            <td>37.2%</td>
+                            <td><span class="verdict good">Good</span></td>
+                        </tr>
+                        <tr class="highlight-good">
+                            <td>NWEA 2.5X</td>
+                            <td>5.40</td>
+                            <td>7.04</td>
+                            <td>-0.89</td>
+                            <td>36.4%</td>
+                            <td>58.6%</td>
+                            <td>45.2%</td>
+                            <td><span class="verdict good">Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>NWEA 2.67X (optimal)</td>
+                            <td>5.39</td>
+                            <td>7.03</td>
+                            <td>-0.62</td>
+                            <td>35.6%</td>
+                            <td>57.7%</td>
+                            <td>46.0%</td>
+                            <td><span class="verdict good">Good</span></td>
+                        </tr>
+                        <tr class="highlight-best">
+                            <td><strong>Blend (0.7F + 0.3CGP + 1X NWEA)</strong></td>
+                            <td><strong>5.12</strong></td>
+                            <td><strong>6.65</strong></td>
+                            <td><strong>-0.51</strong></td>
+                            <td><strong>38.1%</strong></td>
+                            <td><strong>59.8%</strong></td>
+                            <td>43.5%</td>
+                            <td><span class="verdict best">Best</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Visual Comparison: MAE by Model</h3>
+            <div class="bar-chart">
+                <div class="bar-row">
+                    <span class="bar-label">Current BrainLift</span>
+                    <div class="bar-track">
+                        <div class="bar-fill red" style="width: 82.6%;">8.26 MAE</div>
+                    </div>
+                    <span class="bar-value stat-negative">8.26</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">NWEA 1X</span>
+                    <div class="bar-track">
+                        <div class="bar-fill orange" style="width: 60.3%;">6.03</div>
+                    </div>
+                    <span class="bar-value">6.03</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">NWEA 2X</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 54.6%;">5.46</div>
+                    </div>
+                    <span class="bar-value">5.46</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">NWEA 2.5X</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 54.0%;">5.40</div>
+                    </div>
+                    <span class="bar-value">5.40</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label"><strong>Blend (Recommended)</strong></span>
+                    <div class="bar-track">
+                        <div class="bar-fill green" style="width: 51.2%;">5.12</div>
+                    </div>
+                    <span class="bar-value stat-positive"><strong>5.12</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Formula -->
+        <div class="section">
+            <h2>Recommended New Formula</h2>
+
+            <div class="success-box">
+                <h4>Hybrid Approach: Preserve BrainLift's Insight, Add Empirical Data</h4>
+                <p>Rather than abandoning the BrainLift architecture, we recalibrate it and blend with NWEA data. This preserves the insight that HGM and coursework matter while anchoring to empirical growth norms.</p>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula-title">Recommended Formula</div>
+                <div class="formula-main">Predicted Winter RIT = 0.7 &times; Fall_RIT + 0.3 &times; CGP_RIT + 1.0 &times; NWEA_Projected_Growth</div>
+                <div class="formula-note">Where CGP_RIT = BrainLift's output (HGM &rarr; anchor table &rarr; interpolated RIT score)</div>
+            </div>
+
+            <div class="insight-grid" style="margin-top: 24px;">
+                <div class="insight-card positive">
+                    <h4>70% Fall RIT Weight</h4>
+                    <p>Anchors prediction to the student's actual current performance level. Prevents the wild overpredictions that occur when CGP and Fall RIT diverge.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>30% CGP Weight</h4>
+                    <p>Preserves BrainLift's insight that HGM and coursework matter. Students with more test mastery and coursework get a boost to their prediction.</p>
+                </div>
+                <div class="insight-card positive">
+                    <h4>1X NWEA Growth</h4>
+                    <p>Uses NWEA's empirically-derived growth projections from millions of students. Captures individual-level growth expectations the current model ignores.</p>
+                </div>
+            </div>
+
+            <h3>Simple Alternative: NWEA 2.5X</h3>
+            <div class="formula-box">
+                <div class="formula-title">Simple Alternative (No Platform Data Needed)</div>
+                <div class="formula-main">Predicted Winter RIT = Fall_RIT + 2.5 &times; NWEA_Projected_Growth</div>
+                <div class="formula-note">MAE: 5.40 | Bias: -0.89 | Requires only NWEA data, no platform data</div>
+            </div>
+        </div>
+
+        <!-- Error by Grade -->
+        <div class="section">
+            <h2>Current Model Error by Grade Level</h2>
+            <p style="color:#666; margin-bottom:20px; font-size:0.9rem;">The model's overprediction grows dramatically worse at higher grades.</p>
+
+            <div class="bar-chart">
+                <div class="bar-row">
+                    <span class="bar-label">Grade 2-3</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 15%;">+1.5 bias</div>
+                    </div>
+                    <span class="bar-value">Low</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Grade 4-5</span>
+                    <div class="bar-track">
+                        <div class="bar-fill orange" style="width: 40%;">+3.4 to +4.9 bias</div>
+                    </div>
+                    <span class="bar-value">Moderate</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Grade 6-8</span>
+                    <div class="bar-track">
+                        <div class="bar-fill orange" style="width: 50%;">+3.4 to +4.9 bias</div>
+                    </div>
+                    <span class="bar-value">Moderate</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Grade 9</span>
+                    <div class="bar-track">
+                        <div class="bar-fill red" style="width: 90%;">+11.26 bias | MAE 13.26</div>
+                    </div>
+                    <span class="bar-value stat-negative">Severe</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Grade 10</span>
+                    <div class="bar-track">
+                        <div class="bar-fill red" style="width: 75%;">+7.33 bias | MAE 18.00</div>
+                    </div>
+                    <span class="bar-value stat-negative">Severe</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Adjustments -->
+        <div class="section">
+            <h2>Model Adjustments for Different Testing Windows</h2>
+            <p style="color:#666; margin-bottom:20px; font-size:0.9rem;">Growth is not linear across the year. The model weights need adjustment for spring and fall predictions.</p>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Prediction Window</th>
+                            <th>Baseline Weight</th>
+                            <th>CGP Weight</th>
+                            <th>NWEA Multiplier</th>
+                            <th>Expected MAE</th>
+                            <th>Key Consideration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-good">
+                            <td><strong>Fall &rarr; Winter</strong> (4 mo)</td>
+                            <td>0.70 &times; Fall</td>
+                            <td>0.30 &times; CGP</td>
+                            <td>~1.0&times; F2W</td>
+                            <td>~5.1</td>
+                            <td>Current validated model</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fall &rarr; Spring</strong> (8 mo)</td>
+                            <td>0.60 &times; Fall</td>
+                            <td>0.40 &times; CGP</td>
+                            <td>~1.0&times; F2S</td>
+                            <td>~6-7</td>
+                            <td>More coursework = higher CGP weight</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spring &rarr; Fall</strong> (5 mo)</td>
+                            <td>0.85 &times; Spring</td>
+                            <td>0.15 &times; CGP</td>
+                            <td>~1.0&times; S2F</td>
+                            <td>~5-6</td>
+                            <td>Summer slide dominates; CGP nearly useless</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Winter &rarr; Winter</strong> (12 mo)</td>
+                            <td>0.50 &times; Prior Winter</td>
+                            <td>0.50 &times; CGP</td>
+                            <td>~1.0&times; W2W</td>
+                            <td>~7-8</td>
+                            <td>Full year of data; equal weighting</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-grid" style="margin-top: 24px;">
+                <div class="insight-card">
+                    <h4>Spring Predictions</h4>
+                    <p>More coursework time available, so <strong>increase CGP weight to 0.40</strong>. But longer windows amplify variance &mdash; expect higher RMSE. The NWEA multiplier may need to drop to ~2.0-2.3X for Fall-to-Spring projections.</p>
+                </div>
+                <div class="insight-card warning">
+                    <h4>Fall Predictions (Over Summer)</h4>
+                    <p>Summer learning loss dominates (1-3 RIT points lost typically). <strong>Minimize CGP weight (0.15)</strong> since coursework doesn't protect against summer regression. Consider just using <code>Spring_RIT + NWEA_S2F</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why MAE ~5 Is the Floor -->
+        <div class="section">
+            <h2>Why a MAE of ~5 Is the Likely Floor</h2>
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <h4>22.8% Had Negative Growth</h4>
+                    <p>No model can reliably predict when a student's score will drop. Nearly a quarter of students regressed, adding irreducible noise to any prediction.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>SD of Growth: 7.28 RIT</h4>
+                    <p>Massive variance in individual outcomes. Even students with identical profiles can differ by 15+ RIT points in growth.</p>
+                </div>
+                <div class="insight-card warning">
+                    <h4>MAP Test Reliability</h4>
+                    <p>NWEA acknowledges ~3-5 points of measurement error on any single MAP sitting. This sets a hard floor on prediction accuracy.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>Curriculum Alignment Gap</h4>
+                    <p>The platform's science coursework doesn't systematically map to MAP's science construct. Until this is fixed, predictions based on coursework will be noisy.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Winter 2026 Science MAP &mdash; Prediction Model Analysis</p>
+            <p>Data as of January 30, 2026 | Alpha School Science Program</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter 2026 Science MAP Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f1f2f6;
+            color: #000;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: #000;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background: #0072e5;
+            border-radius: 2px;
+            margin: 24px auto 50px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: #e0f2fe;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #000;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        .card .stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 24px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0072e5;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card.alert .card-icon {
+            background: #fee2e2;
+        }
+        .card.alert .stat-value {
+            color: #ef4444;
+        }
+        .card.model .card-icon {
+            background: #fef3c7;
+        }
+        .card.model .stat-value {
+            color: #f59e0b;
+        }
+        .card.action .card-icon {
+            background: #dcfce7;
+        }
+        .card.action .stat-value {
+            color: #22c55e;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Winter 2026 Science MAP</h1>
+        <p class="subtitle">In-Depth Analysis of Science MAP Performance</p>
+        <div class="accent-line"></div>
+
+        <div class="card-grid">
+            <a href="executive-summary.html" class="card">
+                <div class="card-icon">📊</div>
+                <h2>Executive Summary</h2>
+                <p>Global overview of all 241 tested students. 2X growth rates, predicted vs actual scores, and high-failure programs.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">62.5%</div>
+                        <div class="stat-label">Met 2X Goal</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">241</div>
+                        <div class="stat-label">Students Tested</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="struggling-students.html" class="card alert">
+                <div class="card-icon">🎯</div>
+                <h2>Struggling Students Deep Dive</h2>
+                <p>Detailed analysis of 20 students with positive growth who still missed 2X. Individual narratives and cross-student patterns.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">20</div>
+                        <div class="stat-label">Students Profiled</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">60.7%</div>
+                        <div class="stat-label">Lost RIT Points</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="prediction-model.html" class="card model">
+                <div class="card-icon">🔬</div>
+                <h2>Prediction Model Analysis</h2>
+                <p>BrainLift model validation, reverse-engineered formula, and recommended new prediction approach with 38% better accuracy.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">8.26</div>
+                        <div class="stat-label">Current MAE</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5.12</div>
+                        <div class="stat-label">New MAE</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="action-plan.html" class="card action">
+                <div class="card-icon">🚀</div>
+                <h2>Action Plan</h2>
+                <p>Tiered intervention framework, student management strategies, and program-level improvements based on prediction outputs.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Intervention Tiers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">System Fixes</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
